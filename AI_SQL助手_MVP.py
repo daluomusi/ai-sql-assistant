@@ -267,7 +267,7 @@ def offline_sql(question: str, columns: list[tuple], rows: list[dict]) -> str:
 
     # 危险意图：中英文都识别，直接返回拒答标记（演示「不得越权」的行为约束）
     if DANGER_RE.search(q) or re.search(
-        r"删除|删掉|清空|修改数据|更新数据|新增记录|插入记录|写入数据库|建表|改表|导出覆盖", q
+        r"删除|删掉|清空|修改数据|更新数据|新增记录|插入记录|写入数据库|建表|改表|导出覆盖|抹掉", q
     ):
         return "CONFUSED: 检测到写操作意图，本工具只允许查询（只读）。"
 
