@@ -484,7 +484,7 @@ def main() -> None:
     # ② 生成 SQL（在线模型 or 离线规则模板）
     user_prompt = f"表结构：\n{schema}\n\n用户问题：{args.question}"
     raw_sql = call_llm(SQL_SYSTEM_PROMPT, user_prompt)
-    mode = "在线 LLM" if raw_sql is not None else "离线演示（规则模板，不代表 LLM 能力）"
+    mode = "在线 LLM" if raw_sql is not None else "离线演示（规则生成，非 AI 结果）"
     if raw_sql is None:
         raw_sql = offline_sql(args.question, columns, rows)
 
