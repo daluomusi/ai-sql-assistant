@@ -515,6 +515,13 @@ def main() -> None:
     print("③ 执行结果（由本地 SQLite 计算，不是模型编的）")
     print("=" * 68)
     print_table(cols, result)
+        # 把结果导出成 CSV，方便用 WPS/Excel 打开
+    with open("查询结果.csv", "w", encoding="utf-8-sig", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(cols)
+        writer.writerows(result)
+    print("已导出：查询结果.csv")
+
     if not result:
         print("提示：结果为空，请确认筛选条件；这是正常边界情况，不是错误。")
     if len(result) == MAX_ROWS:
