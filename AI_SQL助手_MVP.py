@@ -280,7 +280,7 @@ def offline_sql(question: str, columns: list[tuple], rows: list[dict]) -> str:
     agg_func = "SUM"
     if re.search(r"平均|均值", q):
         agg_func = "AVG"
-    elif re.search(r"数量|几笔|多少单|计数", q):
+    elif re.search(r"数量|几笔|多少单|计数|个数|订单数|总数", q):
         agg_func = "COUNT"
 
     value_col = pick_col(q, columns, want_numeric=True)
