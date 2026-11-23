@@ -1,0 +1,5 @@
+# 默认忽略所有文件，只放行下面明确列出的三个
+*
+!.gitignore
+!README.md
+!AI_SQL助手_MVP.py
